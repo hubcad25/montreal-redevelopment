@@ -1,7 +1,6 @@
-import shutil
-import zipfile
 from pathlib import Path
 
+from pipeline.extract.archive import extract_member
 from pipeline.extract.download import download
 
 ROLL_URL = "https://donneesouvertes.affmunqc.net/role/ROLE2026_GEOPACKAGE.zip"
@@ -15,16 +14,7 @@ def extract_roll() -> Path:
     archive = RAW_DIR / "ROLE2026_GEOPACKAGE.zip"
     geopackage = RAW_DIR / "roll_2026.gpkg"
     download(ROLL_URL, archive, ROLL_SHA256)
-    if geopackage.exists():
-        return geopackage
-    partial = geopackage.with_name(geopackage.name + ".part")
-    with (
-        zipfile.ZipFile(archive) as zip_file,
-        zip_file.open(ROLL_MEMBER) as source,
-        partial.open("wb") as output,
-    ):
-        shutil.copyfileobj(source, output)
-    partial.rename(geopackage)
+    extract_member(archive, ROLL_MEMBER, geopackage)
     return geopackage
 
 
