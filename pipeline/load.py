@@ -16,6 +16,7 @@ def load() -> None:
         connection.execute("INSTALL spatial; LOAD spatial;")
         run_sql_folder(connection, SQL_DIR / "raw")
         run_sql_folder(connection, SQL_DIR / "staging")
+        run_sql_folder(connection, SQL_DIR / "analytics")
 
 
 if __name__ == "__main__":
