@@ -23,5 +23,7 @@ COPY (
         ) AS geom
     FROM area_indicators AS indicators
     INNER JOIN stg_dissemination_areas AS areas USING (dauid)
+    -- A fixed order keeps the file identical between builds, so Git only shows real changes.
+    ORDER BY indicators.dauid
 ) TO 'site/data/areas.geojson'
 WITH (FORMAT gdal, DRIVER 'GeoJSON', LAYER_CREATION_OPTIONS 'COORDINATE_PRECISION=5');
