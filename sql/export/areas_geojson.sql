@@ -10,6 +10,7 @@ COPY (
         ROUND(indicators.dwellings_per_ha, 1) AS dwellings_per_ha,
         indicators.vacant_lots,
         ROUND(indicators.vacant_land_ha, 2) AS vacant_land_ha,
+        ROUND(indicators.vacant_land_share, 3) AS vacant_land_share,
         indicators.population,
         indicators.median_household_income,
         ROUND(indicators.renter_share, 3) AS renter_share,

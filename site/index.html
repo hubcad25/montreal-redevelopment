@@ -11,10 +11,19 @@
   <div id="map"></div>
   <aside class="panel">
     <h1>Underused Lots in Montréal</h1>
-    <p>Share of residential lots where the land is worth more than the building, by dissemination area.</p>
-    <ul class="legend" id="legend"></ul>
-    <p class="note">Click an area for its profile.<br>
+    <p>Property roll and census indicators for each dissemination area of the City of Montréal.</p>
+    <label for="indicator">Indicator</label>
+    <select id="indicator"></select>
+    <div class="legend" id="legend"></div>
+    <p class="note">Click an area to see all its indicators.<br>
       Sources: 2026 Québec property roll (MAMH), 2021 Census (Statistics Canada).</p>
+    <details>
+      <summary>Top 50 areas</summary>
+      <table class="top">
+        <thead><tr><th>#</th><th>Area</th><th>Value</th></tr></thead>
+        <tbody id="top-areas"></tbody>
+      </table>
+    </details>
   </aside>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
   <script src="app.js"></script>

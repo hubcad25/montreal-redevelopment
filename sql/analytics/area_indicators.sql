@@ -51,6 +51,7 @@ SELECT
     area_roll.dwellings / areas.land_area_ha AS dwellings_per_ha,
     COALESCE(vacant_land.vacant_lots, 0) AS vacant_lots,
     COALESCE(vacant_land.vacant_land_ha, 0) AS vacant_land_ha,
+    COALESCE(vacant_land.vacant_land_ha, 0) / areas.land_area_ha AS vacant_land_share,
     census.population,
     census.median_household_income,
     census.renter_households / NULLIF(census.households, 0) AS renter_share,
